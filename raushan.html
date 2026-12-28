@@ -4,17 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Raushan Kumar | Full Stack Developer</title>
+    <title>Raushan Kumar | Software Developer Portfolio</title>
 
     <meta name="description"
           content="Raushan Kumar - Full Stack Web Developer specializing in Java, Spring Boot, React, Python and MySQL.">
+    <meta property="og:title" content="Raushan Kumar | Software Developer Portfolio">
+    <meta property="og:description" content="Explore Raushan Kumar's projects, skills, education, and software development interests.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://raushanportfolio-delta.vercel.app/">
+    <meta property="og:image" content="https://raushanportfolio-delta.vercel.app/IMG_5060.JPG">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="raushan.css">
+    <meta name="theme-color" content="#090a0f">
+    <link rel="canonical" href="https://raushanportfolio-delta.vercel.app/">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
           rel="stylesheet">
 
     <!-- Font Awesome -->
@@ -28,35 +36,26 @@
 </head>
 
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- ================= NAVBAR ================= -->
 
 <header class="header">
 
-    <a href="#home" class="logo">
-        Raushan<span>.</span>
-    </a>
+        <a href="#home" class="logo" aria-label="Raushan Kumar, home">RAUSHAN<span>.K</span></a>
 
-    <nav class="navbar" id="navbar">
-
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#certification">Certificates</a>
-        <a href="#contact">Contact</a>
-
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+        <a href="#home" class="active" aria-current="page">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Journey</a><a href="#contact">Contact</a>
+        <a href="Raushan_Kumar_Resume.pdf" class="nav-resume" download="Raushan_Kumar_Resume.pdf">Resume <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </nav>
 
     <div class="nav-actions">
 
-        <button id="themeToggle" class="theme-btn">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
             <i class="fas fa-moon"></i>
         </button>
 
-        <button id="menuBtn" class="menu-btn">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar">
             <i class="fas fa-bars"></i>
         </button>
 
@@ -70,86 +69,29 @@
 <section class="home" id="home">
 
     <div class="home-content">
-
-        <p class="welcome">
-            👋 Hello, I'm
-        </p>
-
-        <h1>
-            Raushan <span>Kumar</span>
-        </h1>
-
-        <h2 class="dynamic-title-container" aria-label="Role: Full Stack Web Developer">
-            <span class="dynamic-title" id="dynamicTitle">Full Stack Web Developer</span>
-        </h2>
-
-        <p class="home-description">
-            I design and develop modern, responsive, and user-friendly web applications
-            using Java, Spring Boot, React, Python, MySQL, and Data Science-driven
-            problem-solving to build scalable digital solutions.
-        </p>
-
+        <p class="welcome"><span class="eyebrow-dot"></span> SOFTWARE DEVELOPER <span class="welcome-place">&middot; INDIA</span></p>
+        <h1>I BUILD DIGITAL<br><span>EXPERIENCES.</span></h1>
+        <p class="hero-name"><span class="hero-name-value">Raushan Kumar</span> <span class="hero-name-rule"></span> <span class="dynamic-title-container" aria-label="Role: Full Stack Web Developer"><span class="dynamic-title" id="dynamicTitle">Full Stack Web Developer</span></span></p>
+        <p class="home-description">Software Developer exploring the intersection of technology, creativity, and intelligent systems.</p>
         <div class="home-buttons">
-
-            <a href="#projects" class="btn">
-                View My Work
-                <i class="fas fa-arrow-right"></i>
-            </a>
-
-            <a href="#contact" class="btn btn-outline">
-                Contact Me
-            </a>
-
-            <a href="Raushan_Kumar_Resume.pdf" class="btn btn-resume" id="downloadCvBtn" download="Raushan_Kumar_Resume.pdf">
-                <i class="fas fa-file-arrow-down"></i>
-                Download CV
-            </a>
-
+            <a href="#projects" class="btn">Explore my work <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#contact" class="btn btn-outline">Contact me</a>
+            <a href="Raushan_Kumar_Resume.pdf" class="btn btn-resume" id="downloadCvBtn" download="Raushan_Kumar_Resume.pdf"><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download resume</a>
         </div>
-
-        <div class="social-links">
-
-            <a href="https://www.instagram.com/raushann_10?srtk=cHNjYnY3djRpaGY%3D&utm_source=qr"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-
-            <a href="https://wa.me/919905552535?text=Hi%20Raushan%2C%20I%20saw%20your%20portfolio!"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="WhatsApp">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-
-            <a href="https://www.linkedin.com/in/raushan-kumar-5b362a270/"
-               target="_blank"
-               rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-            </a>
-
-            <a href="https://github.com/raushan-kumar"
-               target="_blank"
-               rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-            </a>
-
-            <a href="mailto:raushanthakur.be@gmail.com">
-                <i class="fas fa-envelope"></i>
-            </a>
-
+        <div class="social-links" aria-label="Social profiles">
+            <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/raushan-kumar-5b362a270/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="mailto:raushanthakur.be@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
         </div>
-
+        <a class="scroll-cue" href="#about"><span></span> SCROLL TO DISCOVER</a>
     </div>
-
 
     <div class="home-image">
 
         <div class="profile-card">
-            <img src="IMG_5060.JPG" alt="Raushan Kumar portrait" class="profile-photo">
+            <img src="IMG_5060.JPG" alt="Raushan Kumar portrait" class="profile-photo" width="1024" height="1432" fetchpriority="high" decoding="async">
             <div class="profile-badge">
-                <span>Developer</span>
+                <span>AVAILABLE FOR<br>NEW OPPORTUNITIES</span>
             </div>
         </div>
 
@@ -158,15 +100,22 @@
 </section>
 
 
+<div class="technology-band" aria-label="Technologies">
+    <div class="technology-track" aria-hidden="true">
+        <span>JAVA</span><b aria-hidden="true">&#10038;</b><span>PYTHON</span><b aria-hidden="true">&#10038;</b><span>JAVASCRIPT</span><b aria-hidden="true">&#10038;</b><span>REACT</span><b aria-hidden="true">&#10038;</b><span>SPRING BOOT</span><b aria-hidden="true">&#10038;</b><span>NODE.JS</span><b aria-hidden="true">&#10038;</b><span>MYSQL</span><b aria-hidden="true">&#10038;</b><span>MONGODB</span><b aria-hidden="true">&#10038;</b><span>GIT</span><b aria-hidden="true">&#10038;</b><span>AI / ML</span><b aria-hidden="true">&#10038;</b>
+        <span>JAVA</span><b aria-hidden="true">&#10038;</b><span>PYTHON</span><b aria-hidden="true">&#10038;</b><span>JAVASCRIPT</span><b aria-hidden="true">&#10038;</b><span>REACT</span><b aria-hidden="true">&#10038;</b><span>SPRING BOOT</span><b aria-hidden="true">&#10038;</b><span>NODE.JS</span><b aria-hidden="true">&#10038;</b><span>MYSQL</span><b aria-hidden="true">&#10038;</b><span>MONGODB</span><b aria-hidden="true">&#10038;</b><span>GIT</span><b aria-hidden="true">&#10038;</b><span>AI / ML</span><b aria-hidden="true">&#10038;</b>
+    </div>
+</div>
+
 <!-- ================= ABOUT ================= -->
 
 <section class="about section" id="about">
 
     <div class="section-title">
 
-        <p>Get To Know Me</p>
+        <p>01 / A LITTLE CONTEXT</p>
 
-        <h2>About <span>Me</span></h2>
+        <h2>MORE THAN<br><span>JUST CODE.</span></h2>
 
     </div>
 
@@ -320,9 +269,9 @@
 
     <div class="section-title">
 
-        <p>What I Know</p>
+        <p>02 / THE TOOLKIT</p>
 
-        <h2>My <span>Skills</span></h2>
+        <h2>Curious by nature.<br><span>Builder by practice.</span></h2>
 
     </div>
 
@@ -520,9 +469,9 @@
 
     <div class="section-title">
 
-        <p>My Recent Work</p>
+        <p>03 / SELECTED WORK</p>
 
-        <h2>My <span>Projects</span></h2>
+        <h2>Ideas, made<br><span>tangible.</span></h2>
 
     </div>
 
@@ -558,12 +507,7 @@
 
                 <div class="project-links">
 
-                    <a href="#" target="_blank">
-                        <i class="fas fa-external-link-alt"></i>
-                        Live Demo
-                    </a>
-
-                    <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub profile</a>
 
                 </div>
 
@@ -599,12 +543,7 @@
 
                 <div class="project-links">
 
-                    <a href="#">
-                        <i class="fas fa-external-link-alt"></i>
-                        Live Demo
-                    </a>
-
-                    <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub profile</a>
 
                 </div>
 
@@ -679,7 +618,7 @@
 
                 <div class="project-links">
 
-                    <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub profile</a>
 
                 </div>
 
@@ -740,9 +679,9 @@
 
     <div class="section-title">
 
-        <p>My Academic Journey</p>
+        <p>04 / THE JOURNEY</p>
 
-        <h2>My <span>Education</span></h2>
+        <h2>Learning in<br><span>progress.</span></h2>
 
     </div>
 
@@ -826,9 +765,9 @@
 
     <div class="section-title">
 
-        <p>My Achievements</p>
+        <p>05 / CONTINUED LEARNING</p>
 
-        <h2>Certifi<span>cation</span></h2>
+        <h2>Courses &amp;<br><span>certificates.</span></h2>
 
     </div>
 
@@ -911,9 +850,9 @@
 
     <div class="section-title">
 
-        <p>Get In Touch</p>
+        <p>06 / START A CONVERSATION</p>
 
-        <h2>Contact <span>Me</span></h2>
+        <h2>Have an idea?<br><span>Let&apos;s build it.</span></h2>
 
     </div>
 
@@ -922,7 +861,7 @@
 
         <div class="contact-info">
 
-            <h3>Let's work together!</h3>
+            <h3>Have an idea? Let&apos;s build something.</h3>
 
             <p>
                 Have a project or opportunity? Feel free to contact me.
@@ -969,9 +908,12 @@
 
             <div class="input-group">
 
+                <label class="visually-hidden" for="name">Your name</label>
+
                 <input type="text"
                        id="name"
                        name="name"
+                       autocomplete="name"
                        placeholder="Your Name"
                        required>
 
@@ -980,9 +922,12 @@
 
             <div class="input-group">
 
+                <label class="visually-hidden" for="email">Your email</label>
+
                 <input type="email"
                        id="email"
                        name="email"
+                       autocomplete="email"
                        placeholder="Your Email"
                        required>
 
@@ -990,6 +935,8 @@
 
 
             <div class="input-group">
+
+                <label class="visually-hidden" for="subject">Subject</label>
 
                 <input type="text"
                        id="subject"
@@ -1001,6 +948,8 @@
 
 
             <div class="input-group">
+
+                <label class="visually-hidden" for="message">Your message</label>
 
                 <textarea id="message"
                           name="message"
@@ -1029,7 +978,7 @@
 
 <!-- ================= FOOTER ================= -->
 
-<footer class="footer">
+<footer class="footer" id="footer">
 
     <div class="footer-content">
 
@@ -1058,13 +1007,13 @@
 
             <a href="https://www.linkedin.com/in/raushan-kumar-5b362a270/"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer" aria-label="LinkedIn">
 
                 <i class="fab fa-linkedin-in"></i>
 
             </a>
 
-            <a href="https://github.com/raushan-kumar" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/raushanthakurbe-01" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
 
                 <i class="fab fa-github"></i>
 
@@ -1095,7 +1044,7 @@
 
 <!-- Scroll To Top -->
 
-<button id="scrollTop" class="scroll-top">
+<button id="scrollTop" class="scroll-top" type="button" aria-label="Back to top">
 
     <i class="fas fa-arrow-up"></i>
 

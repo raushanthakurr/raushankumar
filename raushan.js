@@ -8,6 +8,7 @@ const navbar = document.getElementById("navbar");
 menuBtn.addEventListener("click", () => {
 
     navbar.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", String(navbar.classList.contains("show")));
 
     var _chat = document.getElementById("portfolioChat");
     if (navbar.classList.contains("show") && _chat && _chat.classList.contains("is-open")) {
@@ -38,6 +39,7 @@ document.querySelectorAll(".navbar a").forEach(link => {
     link.addEventListener("click", () => {
 
         navbar.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
 
         const icon = menuBtn.querySelector("i");
 
@@ -66,14 +68,14 @@ themeToggle.addEventListener("click", () => {
         icon.classList.remove("fa-moon");
         icon.classList.add("fa-sun");
 
-        localStorage.setItem("theme", "light");
+        try { localStorage.setItem("theme", "light"); } catch {}
 
     } else {
 
         icon.classList.remove("fa-sun");
         icon.classList.add("fa-moon");
 
-        localStorage.setItem("theme", "dark");
+        try { localStorage.setItem("theme", "dark"); } catch {}
 
     }
 
@@ -84,7 +86,8 @@ themeToggle.addEventListener("click", () => {
 // LOAD SAVED THEME
 // ================================
 
-const savedTheme = localStorage.getItem("theme");
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("theme"); } catch {}
 
 if (savedTheme === "light") {
 
@@ -102,8 +105,9 @@ if (savedTheme === "light") {
 // ACTIVE NAVIGATION
 // ================================
 
-const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll(".navbar a");
+const navTargets = new Set([...navLinks].map(link => link.getAttribute("href").slice(1)));
+const sections = [...document.querySelectorAll("section[id]")].filter(section => navTargets.has(section.id));
 
 window.addEventListener("scroll", () => {
 
@@ -122,9 +126,11 @@ window.addEventListener("scroll", () => {
     navLinks.forEach(link => {
 
         link.classList.remove("active");
+        link.removeAttribute("aria-current");
 
         if (link.getAttribute("href") === "#" + current) {
             link.classList.add("active");
+            link.setAttribute("aria-current", "location");
         }
 
     });
@@ -417,6 +423,13 @@ const certificatePreview = document.getElementById("certificatePreview");
 const closeCertificateModal = document.getElementById("closeCertificateModal");
 const printCertificateBtn = document.getElementById("printCertificateBtn");
 
+let certificateTrigger = null;
+function closeCertificate(restoreFocus = true) {
+    certificateModal.classList.remove("show");
+    certificateModal.setAttribute("aria-hidden", "true");
+    if (restoreFocus && certificateTrigger && certificateTrigger.isConnected) certificateTrigger.focus();
+}
+
 function renderCertificate(certKey) {
     const item = certificateData[certKey];
 
@@ -471,33 +484,32 @@ function renderCertificate(certKey) {
 
     certificateModal.classList.add("show");
     certificateModal.setAttribute("aria-hidden", "false");
+    closeCertificateModal.focus();
 }
 
 document.querySelector(".certificate-grid").addEventListener("click", event => {
     const card = event.target.closest(".certificate-card");
-    if (card) renderCertificate(card.dataset.cert);
+    if (card) { certificateTrigger = card; renderCertificate(card.dataset.cert); }
 });
 
-closeCertificateModal.addEventListener("click", () => {
-    certificateModal.classList.remove("show");
-    certificateModal.setAttribute("aria-hidden", "true");
-});
+closeCertificateModal.addEventListener("click", () => closeCertificate());
 
 printCertificateBtn.addEventListener("click", () => {
     window.print();
 });
 
 certificateModal.addEventListener("click", (event) => {
-    if (event.target.dataset.close === "certificate") {
-        certificateModal.classList.remove("show");
-        certificateModal.setAttribute("aria-hidden", "true");
-    }
+    if (event.target.dataset.close === "certificate") closeCertificate();
 });
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && certificateModal.classList.contains("show")) {
-        certificateModal.classList.remove("show");
-        certificateModal.setAttribute("aria-hidden", "true");
+    if (!certificateModal.classList.contains("show")) return;
+    if (event.key === "Escape") { event.preventDefault(); closeCertificate(); return; }
+    if (event.key === "Tab") {
+        const focusable = [...certificateModal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
 });
 
@@ -663,6 +675,7 @@ function setChatOpen(isOpen, focusInput = false) {
 
     if (isOpen && navbar.classList.contains("show")) {
         navbar.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
         const menuIcon = menuBtn.querySelector("i");
         menuIcon.classList.remove("fa-xmark");
         menuIcon.classList.add("fa-bars");
@@ -1051,7 +1064,9 @@ function renderProjectCards(projects) {
         }
         if (project.repoUrl) {
             const repo = htmlText("a", "", ""); repo.href = project.repoUrl; repo.target = "_blank"; repo.rel = "noopener noreferrer";
-            repo.append(htmlText("i", "fab fa-github", ""), document.createTextNode(" GitHub")); links.append(repo);
+            let repoLabel = "GitHub profile";
+            try { if (new URL(project.repoUrl).pathname.split("/").filter(Boolean).length > 1) repoLabel = "GitHub repository"; } catch {}
+            repo.append(htmlText("i", "fab fa-github", ""), document.createTextNode(" " + repoLabel)); links.append(repo);
         }
         body.append(links); card.append(icon, body); container.append(card);
     });
@@ -1060,11 +1075,9 @@ function renderProjectCards(projects) {
 function renderPortfolioContent(data) {
     const hero = data.hero || {};
     const nameParts = String(hero.name || "").trim().split(/\s+/);
-    const heroHeading = document.querySelector(".home h1");
+    const heroHeading = document.querySelector(".hero-name-value");
     if (heroHeading && nameParts.length) {
-        heroHeading.replaceChildren(document.createTextNode(`${nameParts.shift()} `));
-        const lastName = htmlText("span", "", nameParts.join(" "));
-        heroHeading.append(lastName);
+        heroHeading.replaceChildren(document.createTextNode(nameParts.join(" ")));
     }
     const dynamicTitle = document.getElementById("dynamicTitle");
     if (dynamicTitle && hero.role) dynamicTitle.textContent = hero.role;
@@ -1129,17 +1142,35 @@ function renderPortfolioContent(data) {
 
     const skillContainer = document.querySelector(".skills-container");
     if (skillContainer && Array.isArray(data.skills)) {
+        const groups = [
+            ["Programming languages", ["Java", "Python"]],
+            ["Frontend development", ["React"]],
+            ["Backend development", ["Spring Boot", "Node.js", "Express.js"]],
+            ["Database management", ["MySQL", "MongoDB"]],
+            ["Tools & technologies", ["Git", "GitHub"]],
+            ["Full stack development", ["Full Stack"]]
+        ];
+        const assignedSkills = new Set(groups.flatMap(([, names]) => names));
+        const otherSkills = data.skills.filter(skill => !assignedSkills.has(skill.title));
+        if (otherSkills.length) groups.push(["Additional skills", otherSkills.map(skill => skill.title)]);
         skillContainer.replaceChildren();
-        data.skills.forEach(skill => {
-            const card = htmlText("article", "skill-card", "");
-            const icon = htmlText("i", skill.icon || "fas fa-star", "");
-            const heading = htmlText("h3", "", skill.title); const description = htmlText("p", "", skill.description);
-            const bar = htmlText("div", "skill-bar", ""); const fill = htmlText("span", "", "");
-            fill.style.width = `${Math.max(0, Math.min(100, Number(skill.level) || 0))}%`;
-            bar.append(fill); card.append(icon, heading, description, bar); skillContainer.append(card);
+        groups.forEach(([label, names]) => {
+            const matching = data.skills.filter(skill => names.includes(skill.title));
+            if (!matching.length) return;
+            const group = htmlText("div", "skill-group", "");
+            group.append(htmlText("h3", "skill-group-title", label));
+            const cards = htmlText("div", "skill-group-cards", "");
+            matching.forEach(skill => {
+                const card = htmlText("article", "skill-card", "");
+                card.dataset.skill = String(skill.title).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                card.append(htmlText("i", skill.icon || "fas fa-star", ""), htmlText("h4", "", skill.title), htmlText("p", "", skill.description));
+                const bar = htmlText("div", "skill-bar", ""); const fill = htmlText("span", "", "");
+                fill.style.width = Math.max(0, Math.min(100, Number(skill.level) || 0)) + "%";
+                bar.append(fill); card.append(bar); cards.append(card);
+            });
+            group.append(cards); skillContainer.append(group);
         });
     }
-
     renderProjectCards(data.projects);
     const education = document.querySelector(".timeline");
     if (education && Array.isArray(data.education)) {
@@ -1240,4 +1271,37 @@ if (downloadCvBtn) {
     downloadCvBtn.addEventListener("click", () => {
         showToast("Resume requested! You can also reach Raushan via WhatsApp. 📄", 3500);
     });
+}
+
+
+// Editorial motion and scroll utilities.
+const progressBar = document.getElementById("scrollProgress");
+const revealTargets = document.querySelectorAll(".section-title, .about-container, .services-container, .skills-container, .projects-container, .timeline-item, .certificate-grid, .contact-container");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.body.classList.add("motion-ready");
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    revealTargets.forEach(target => { target.classList.add("reveal"); revealObserver.observe(target); });
+}
+function updateScrollProgress() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.transform = "scaleX(" + (maxScroll > 0 ? window.scrollY / maxScroll : 0) + ")";
+}
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+updateScrollProgress();
+const portrait = document.querySelector(".profile-card");
+if (portrait && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    portrait.addEventListener("pointermove", event => {
+        const bounds = portrait.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        portrait.style.transform = "perspective(900px) rotateY(" + (x * 5) + "deg) rotateX(" + (y * -5) + "deg) translateY(-3px)";
+    });
+    portrait.addEventListener("pointerleave", () => { portrait.style.transform = ""; });
 }
