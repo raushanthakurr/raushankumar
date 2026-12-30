@@ -12,7 +12,7 @@
     "whatsapp": "https://wa.me/919905552535?text=Hi%20Raushan%2C%20I%20saw%20your%20portfolio!",
     "instagram": "https://www.instagram.com/raushann_10?srtk=cHNjYnY3djRpaGY%3D&utm_source=qr",
     "linkedin": "https://www.linkedin.com/in/raushan-kumar-5b362a270/",
-    "github": "https://github.com/raushanthakurbe-01"
+    "github": "https://github.com/raushanthakurr"
   },
   "about": {
     "cardTitle": "Full Stack Developer",
@@ -50,10 +50,10 @@
     { "icon": "fas fa-code", "title": "Full Stack", "description": "Frontend + Backend Development", "level": 80 }
   ],
   "projects": [
-    { "icon": "fas fa-warehouse", "title": "Manbhawan Steel", "description": "A complete steel almirah e-commerce and service management website with product catalog, customer ordering and admin management.", "tech": ["Java", "Spring Boot", "React", "MySQL"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" },
-    { "icon": "fas fa-shopping-cart", "title": "E-Commerce Website", "description": "Responsive e-commerce website with product listing, shopping cart and modern user interface.", "tech": ["HTML", "CSS", "JavaScript"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" },
-    { "icon": "fas fa-brain", "title": "AI & Customer Analytics", "description": "Intelligent data analytics dashboard utilizing NLP, Python, and machine learning models for customer feedback and sentiment insights.", "tech": ["Python", "Machine Learning", "Pandas", "NLP"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" },
-    { "icon": "fas fa-database", "title": "Database Management", "description": "SQL-based database project covering table creation, modification, data management and queries.", "tech": ["MySQL", "SQL"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" }
+    { "icon": "fas fa-warehouse", "title": "Manbhawan Steel", "description": "A complete steel almirah e-commerce and service management website with product catalog, customer ordering and admin management.", "tech": ["Java", "Spring Boot", "React", "MySQL"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurr" },
+    { "icon": "fas fa-shopping-cart", "title": "E-Commerce Website", "description": "Responsive e-commerce website with product listing, shopping cart and modern user interface.", "tech": ["HTML", "CSS", "JavaScript"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurr" },
+    { "icon": "fas fa-brain", "title": "AI & Customer Analytics", "description": "Intelligent data analytics dashboard utilizing NLP, Python, and machine learning models for customer feedback and sentiment insights.", "tech": ["Python", "Machine Learning", "Pandas", "NLP"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurr" },
+    { "icon": "fas fa-database", "title": "Database Management", "description": "SQL-based database project covering table creation, modification, data management and queries.", "tech": ["MySQL", "SQL"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurr" }
   ],
   "education": [
     { "icon": "fas fa-school", "level": "Intermediate", "title": "ISC (PCM)", "institution": "G A Inter School, Hajipur, Vaishali", "description": "BSEB • 69% marks" },

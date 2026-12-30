@@ -577,7 +577,7 @@ const portfolioAnswers = {
         text: "Here are Raushan's featured projects:\n\n1. Manbhawan Steel – Full-stack e-commerce & service management platform built with Java, Spring Boot, React & MySQL.\n2. E-Commerce Website – Responsive online shopping app with cart & product catalog.\n3. Database Management – Relational schema design, complex SQL queries & optimization.",
         actions: [
             { label: "View Projects", href: "#projects", icon: "fas fa-briefcase" },
-            { label: "GitHub Profile", href: "https://github.com/raushanthakurbe-01", icon: "fab fa-github", external: true }
+            { label: "GitHub Profile", href: "https://github.com/raushanthakurr", icon: "fab fa-github", external: true }
         ],
         followUps: ["What are his technical skills?", "What is his education?", "How can I contact him?"]
     },
@@ -596,7 +596,7 @@ const portfolioAnswers = {
         followUps: ["Show me his projects", "What are his technical skills?", "How can I contact him?"]
     },
     contact: {
-        text: "You can reach out to Raushan directly via:\n\n💬 WhatsApp: +91 9905552535\n📧 Email: raushanthakur.be@gmail.com\n📸 Instagram: @raushann_10\n💼 LinkedIn: raushan-kumar-5b362a270\n🐙 GitHub: raushanthakurbe-01\n\nOr use the interactive contact form on this website!",
+        text: "You can reach out to Raushan directly via:\n\n💬 WhatsApp: +91 9905552535\n📧 Email: raushanthakur.be@gmail.com\n📸 Instagram: @raushann_10\n💼 LinkedIn: raushan-kumar-5b362a270\n🐙 GitHub: raushanthakurr\n\nOr use the interactive contact form on this website!",
         actions: [
             { label: "WhatsApp", href: "https://wa.me/919905552535?text=Hi%20Raushan%2C%20I%20saw%20your%20portfolio!", icon: "fab fa-whatsapp", external: true },
             { label: "Instagram", href: "https://www.instagram.com/raushann_10?srtk=cHNjYnY3djRpaGY%3D&utm_source=qr", icon: "fab fa-instagram", external: true },

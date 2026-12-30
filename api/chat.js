@@ -13,7 +13,7 @@ Raushan Kumar's portfolio facts:
 - Projects listed: Manbhawan Steel, an e-commerce and service-management website with product catalog, customer ordering, and admin management; an e-commerce website with product listing and shopping cart; a SQL database-management project covering table creation, modification, data management, and queries.
 - Education: ISC (PCM), G A Inter School, Hajipur, Vaishali (BSEB, 69%); Bachelor of Computer Applications from BBRU; currently pursuing Master of Computer Applications at Dev Bhoomi Uttarakhand University.
 - Certificates: Machine Learning Using Python (Simplilearn, 27 September 2026); GenAI Powered Data Analytics Job Simulation (Forage, 25 September 2026); The Complete Prompt Engineering for AI Bootcamp (Udemy, 16 September 2026, 18 hours, instructors Mike Taylor and James Phoenix).
-- Contact shown on the portfolio: WhatsApp at +91 9905552535 (https://wa.me/919905552535?text=Hi%20Raushan%2C%20I%20saw%20your%20portfolio!); raushanthakur.be@gmail.com; LinkedIn profile at https://www.linkedin.com/in/raushan-kumar-5b362a270/; GitHub profile at https://github.com/raushanthakurbe-01; Instagram profile at https://www.instagram.com/raushann_10?srtk=cHNjYnY3djRpaGY%3D&utm_source=qr.
+- Contact shown on the portfolio: WhatsApp at +91 9905552535 (https://wa.me/919905552535?text=Hi%20Raushan%2C%20I%20saw%20your%20portfolio!); raushanthakur.be@gmail.com; LinkedIn profile at https://www.linkedin.com/in/raushan-kumar-5b362a270/; GitHub profile at https://github.com/raushanthakurr; Instagram profile at https://www.instagram.com/raushann_10?srtk=cHNjYnY3djRpaGY%3D&utm_source=qr.
 - WhatsApp and Instagram links may be configured separately; do not invent those contact details.
 `;
 
